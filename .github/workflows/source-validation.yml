@@ -1,0 +1,38 @@
+name: Source Validation
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate required scaffold files
+        run: |
+          test -f README.md
+          test -f project.yml
+          test -f App/ZnStoreApp.swift
+          test -f Core/Signing/SigningProvider.swift
+          test -f Resources/en.lproj/Localizable.strings
+          test -f Resources/my.lproj/Localizable.strings
+      - name: Check localization key parity
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          def keys(path):
+              return set(re.findall(r'^"([^"]+)"\\s*=', Path(path).read_text(), re.M))
+          en = keys("Resources/en.lproj/Localizable.strings")
+          my = keys("Resources/my.lproj/Localizable.strings")
+          if en != my:
+              print("Missing in Burmese:", sorted(en-my))
+              print("Missing in English:", sorted(my-en))
+              raise SystemExit(1)
+          print(f"Localization keys matched: {len(en)}")
+          PY
