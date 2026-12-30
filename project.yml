@@ -1,0 +1,30 @@
+name: ZnStore
+options:
+  bundleIdPrefix: com.zarn17521
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    PRODUCT_BUNDLE_IDENTIFIER: com.zarn17521.znsstore
+    INFOPLIST_KEY_CFBundleDisplayName: "Zn’s Store"
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_PREVIEWS: YES
+targets:
+  ZnStore:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Core
+      - Features
+      - Resources
+    settings:
+      base:
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_EMIT_LOC_STRINGS: YES
+    scheme:
+      testTargets: []
