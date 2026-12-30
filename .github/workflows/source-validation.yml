@@ -27,7 +27,7 @@ jobs:
           import re
           from pathlib import Path
           def keys(path):
-              return set(re.findall(r'^"([^"]+)"\\s*=', Path(path).read_text(), re.M))
+              return set(re.findall(r'^"([^"]+)"\s*=', Path(path).read_text(), re.M))
           en = keys("Resources/en.lproj/Localizable.strings")
           my = keys("Resources/my.lproj/Localizable.strings")
           if en != my:
